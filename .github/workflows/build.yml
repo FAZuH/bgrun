@@ -3,6 +3,11 @@ name: Build
 on:
   workflow_call:
     inputs:
+      binary-name:
+        description: 'Binary name, passed by _release.yml'
+        required: false
+        type: string
+        default: ''
       cargo-build-args:
         description: 'Arguments to pass to cargo build'
         required: false
@@ -61,6 +66,7 @@ jobs:
             Cargo.toml
             Cargo.lock
             crates/**/Cargo.toml
+            crates/**/Cargo.lock
           fail-on-cache-miss: false
         continue-on-error: true
 
