@@ -1,20 +1,29 @@
 name: Release & Deploy
 
 on:
-  push:
-    branches:
-      - release
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Version bump'
+        required: true
+        type: choice
+        default: patch
+        options:
+          - patch
+          - minor
+          - major
 
 permissions:
   contents: write
-  pull-requests: read
-  packages: write
+  pull-requests: write
 
 jobs:
   release:
     name: Release
+    if: ${{ github.ref == 'refs/heads/main' }}
     uses: ./.github/workflows/_release.yml
     with:
+      bump: ${{ inputs.bump }}
       binary-name: bgrun
       platforms: linux
       build-binaries: true
